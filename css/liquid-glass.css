@@ -1,0 +1,368 @@
+/* Estilos Principais de Liquid Glass */
+.glass-panel {
+	background: var(--glass-bg);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius-lg);
+
+	/* Efeito de Vidro */
+	backdrop-filter: var(--glass-blur);
+	-webkit-backdrop-filter: var(--glass-blur);
+	/* Safari */
+
+	/* Sombra suave */
+	box-shadow: var(--glass-shadow);
+
+	position: relative;
+	overflow: hidden;
+}
+
+/* Brilho sutil no topo simulando reflexo no vidro */
+.glass-panel::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: linear-gradient(90deg,
+			rgba(255, 255, 255, 0) 0%,
+			rgba(255, 255, 255, 0.8) 50%,
+			rgba(255, 255, 255, 0) 100%);
+	z-index: 1;
+}
+
+/* Modais de Vidro */
+.glass-modal-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	background: rgba(255, 255, 255, 0.4);
+	/* Fundo claro overlay */
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+	z-index: 1000;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.nl-custom-dropdown-menu {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: max-content;
+	min-width: 200px;
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	border-radius: var(--radius-sm);
+	box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+	padding: 0.5rem;
+	z-index: 100;
+	display: none;
+	flex-direction: column;
+	gap: 0.25rem;
+	max-height: 250px;
+	overflow-y: auto;
+}
+
+.nl-custom-dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+    background: transparent;
+}
+.nl-custom-dropdown-menu::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.glass-modal-overlay.open {
+	opacity: 1;
+	visibility: visible;
+}
+
+.glass-modal {
+	background: rgba(255, 255, 255, 0.85);
+	/* Fundo modal mais sólido e claro */
+	border: 1px solid rgba(255, 255, 255, 1);
+	border-radius: var(--radius-lg);
+	box-shadow: 0 25px 50px -12px rgba(31, 38, 135, 0.15);
+
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+
+	width: 100%;
+	max-width: 70%;
+	padding: var(--space-6);
+	overflow-y: auto;
+
+	/* Estado inicial para animação (um pouco abaixo) */
+	transform: translateY(20px) scale(0.95);
+	opacity: 0;
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.glass-modal-overlay.open .glass-modal {
+	/* Estado final da animação */
+	transform: translateY(0) scale(1);
+	opacity: 1;
+}
+
+.modal-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: var(--space-4);
+}
+
+.modal-title {
+	font-size: 1.25rem;
+	font-weight: 600;
+	color: var(--text-primary);
+}
+
+.btn-close-modal {
+	background: transparent;
+	border: none;
+	color: var(--text-secondary);
+	font-size: 1.5rem;
+	line-height: 1;
+	padding: var(--space-1);
+	border-radius: var(--radius-sm);
+	transition: all 0.2s ease;
+}
+
+.btn-close-modal:hover {
+	color: var(--text-primary);
+	background: var(--hover-bg);
+}
+
+.modal-body {
+	display: flex;
+	flex-direction: column;
+}
+
+.modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--space-3);
+	margin-top: var(--space-6);
+}
+
+/* Animações Discretas (Fade in/out genérico) */
+.fade-in {
+	animation: fadeIn 0.3s ease-out forwards;
+}
+
+.fade-out {
+	animation: fadeOut 0.3s ease-in forwards;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes fadeOut {
+	from {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
+	}
+}
+
+/* Tabelas (para a visão do Gestor) com Liquid Glass */
+.glass-table-container {
+	width: 100%;
+	overflow-x: auto;
+	border-radius: var(--radius-md);
+	background: rgba(255, 255, 255, 0.5);
+	/* Fundo claro tabela */
+	border: 1px solid var(--glass-border);
+}
+
+.glass-table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+}
+
+.glass-table th {
+	padding: var(--space-3) var(--space-4);
+	background: rgba(0, 0, 0, 0.03);
+	/* Leve escurecimento no header claro */
+	font-weight: 600;
+	color: var(--text-highlight);
+	border-bottom: 1px solid var(--glass-border);
+	border-right: 1px solid rgba(0, 0, 0, 0.05);
+	white-space: nowrap;
+
+	/* Permite redimensionar as colunas como no Excel */
+	resize: horizontal;
+	overflow: auto;
+	min-width: 80px;
+	/* Largura mínima para não sumir */
+}
+
+.glass-table td {
+	padding: var(--space-3) var(--space-4);
+	border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+	/* Borda clarinha */
+	border-right: 1px solid rgba(0, 0, 0, 0.05);
+	transition: background 0.2s ease;
+}
+
+.glass-table th:last-child,
+.glass-table td:last-child {
+	border-right: none;
+}
+
+.glass-table tbody tr:hover td {
+	background: var(--hover-bg);
+}
+
+/* Status: Concluído na Tabela (Mês) */
+.glass-table tr.status-completed td {
+	/* O texto ou fundo deve indicar sucesso */
+	color: var(--text-primary);
+}
+
+.glass-table tr.status-completed td:first-child {
+	border-left: 4px solid var(--color-success);
+}
+
+.status-badge-completed {
+	display: inline-block;
+	padding: 0.15rem 0.5rem;
+	border-radius: var(--radius-full);
+	background-color: rgba(16, 185, 129, 0.15);
+	/* Verde do tema light */
+	color: var(--color-success);
+	font-size: 0.85rem;
+	font-weight: 500;
+}
+
+.status-badge-progress {
+	display: inline-block;
+	padding: 0.15rem 0.5rem;
+	border-radius: var(--radius-full);
+	background-color: rgba(37, 99, 235, 0.15);
+	/* Azul primário */
+	color: var(--color-primary);
+	font-size: 0.85rem;
+	font-weight: 500;
+}
+
+.status-badge-todo {
+	display: inline-block;
+	padding: 0.15rem 0.5rem;
+	border-radius: var(--radius-full);
+	background-color: rgba(148, 163, 184, 0.15);
+	color: var(--text-secondary);
+	font-size: 0.85rem;
+	font-weight: 500;
+}
+
+/* Bento Grid */
+.bento-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	gap: var(--space-2);
+}
+
+.bento-item {
+	background: rgba(255, 255, 255, 0.6);
+	/* Bento claro */
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius-md);
+	padding: var(--space-3);
+	text-align: center;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.bento-item:hover {
+	background: var(--hover-bg);
+	border-color: var(--color-primary);
+}
+
+.bento-item.selected {
+	background: rgba(37, 99, 235, 0.15);
+	border-color: var(--color-primary);
+	color: var(--color-primary);
+}
+
+/* Custom Dropdown CSS */
+.custom-dropdown {
+	position: relative;
+	display: inline-block;
+	width: 100%;
+}
+
+.custom-dropdown-btn {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	cursor: pointer;
+	text-align: left;
+}
+
+.custom-dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: rgba(255, 255, 255, 0.95);
+	min-width: 100%;
+	box-shadow: var(--glass-shadow);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius-sm);
+	z-index: 1000;
+	margin-top: 4px;
+	backdrop-filter: var(--glass-blur);
+	-webkit-backdrop-filter: var(--glass-blur);
+}
+
+.custom-dropdown-content.show {
+	display: block;
+}
+
+.custom-dropdown-item {
+	padding: var(--space-2) var(--space-3);
+	cursor: pointer;
+	transition: background 0.2s;
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.custom-dropdown-item:hover {
+	background-color: var(--hover-bg);
+}
+
+/* Avatar Photo (Iniciais) */
+.avatar-initials {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background-color: var(--color-primary);
+	color: white;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 600;
+	font-size: 0.85rem;
+}
